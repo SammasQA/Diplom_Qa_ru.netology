@@ -57,6 +57,17 @@ public class ControlPanelPage {
         Allure.getLifecycle().stopStep();
     }
 
+    /** Проверяет, что в списке панели есть новость с указанным заголовком. */
+    public void checkNewsWithTitleDisplayed(String title) {
+        Allure.step("Проверка новости «" + title + "» в списке панели");
+        UiActions.waitForDisplayed(R.id.news_list_recycler_view);
+        onView(withId(R.id.news_list_recycler_view))
+                .perform(RecyclerViewActions.scrollTo(hasDescendant(withText(title))));
+        onView(withId(R.id.news_list_recycler_view))
+                .check(matches(hasDescendant(allOf(withText(title), isDisplayed()))));
+        Allure.getLifecycle().stopStep();
+    }
+
     public void clickSort() {
         Allure.step("Нажатие кнопки сортировки");
         UiActions.waitForDisplayed(R.id.news_sort_button);

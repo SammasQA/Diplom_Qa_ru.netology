@@ -133,4 +133,67 @@ public class CreateEditTest extends BaseTest {
 
         createEditNewsPage.checkScreenDisplayed();
     }
+
+    @Test
+    @DisplayName("TC-38. Создание новости появляется в списке (позитивный)")
+    @Description("TC-38. Создание новости появляется в списке (позитивный)")
+    public void createNewsAppearsInList() {
+        openCreateForm();
+        createEditNewsPage.checkScreenDisplayed();
+
+        String title = "AUTO_CREATE_" + System.currentTimeMillis();
+        String today = new java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault())
+                .format(new java.util.Date());
+        createEditNewsPage.fillAllFields(
+                title,
+                today,
+                "10:00",
+                "Тестовая новость",
+                "Объявление"
+        );
+        createEditNewsPage.clickSave();
+        waitForScreen();
+
+        controlPanelPage.checkScreenDisplayed();
+        controlPanelPage.checkNewsWithTitleDisplayed(title);
+    }
+
+    @Test
+    @DisplayName("TC-39. Редактирование новости меняет заголовок (позитивный)")
+    @Description("TC-39. Редактирование новости меняет заголовок (позитивный)")
+    public void editNewsChangesTitle() {
+        openEditForm();
+        createEditNewsPage.checkScreenDisplayed();
+
+        String newTitle = "AUTO_EDIT_" + System.currentTimeMillis();
+        createEditNewsPage.enterTitle(newTitle);
+        createEditNewsPage.clickSave();
+        waitForScreen();
+
+        controlPanelPage.checkScreenDisplayed();
+        controlPanelPage.checkNewsWithTitleDisplayed(newTitle);
+    }
+
+    @Test
+    @DisplayName("TC-40. Создание новости с несуществующей категорией (баг)")
+    @Description("TC-40. Создание новости с несуществующей категорией: поле категории должно быть помечено как ошибочное, а новость не должна уходить на сервер с newsCategoryId=0")
+    public void createNewsWithUnknownCategory() {
+        openCreateForm();
+        createEditNewsPage.checkScreenDisplayed();
+
+        String title = "AUTO_BAD_CATEGORY_" + System.currentTimeMillis();
+        String today = new java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault())
+                .format(new java.util.Date());
+        createEditNewsPage.fillAllFields(
+                title,
+                today,
+                "10:00",
+                "Тестовая новость",
+                "Несуществующая категория"
+        );
+        createEditNewsPage.clickSave();
+        waitForScreen();
+
+        createEditNewsPage.checkCategoryMarkedAsInvalid();
+    }
 }

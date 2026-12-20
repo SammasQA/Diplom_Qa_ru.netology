@@ -12,6 +12,13 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
+import android.view.View;
+
+import androidx.test.espresso.NoMatchingViewException;
+import androidx.test.espresso.ViewAssertion;
+
+import com.google.android.material.textfield.TextInputLayout;
+
 import ru.edu.qamid.R;
 import ru.edu.qamid.utils.UiActions;
 
@@ -88,6 +95,22 @@ public class CreateEditNewsPage {
         Allure.getLifecycle().stopStep();
     }
 
+    /** Заполняет все поля формы новости, включая категорию. */
+    public void fillAllFields(String title, String date, String time, String description, String category) {
+        Allure.step("Заполнение всех полей новости");
+        fillAllFieldsExceptCategory(title, date, time, description);
+        fillCategory(category);
+        Allure.getLifecycle().stopStep();
+    }
+
+    /** Меняет заголовок новости на форме. */
+    public void enterTitle(String title) {
+        Allure.step("Замена заголовка новости");
+        UiActions.waitForDisplayed(R.id.news_title_edit_text);
+        onView(withId(R.id.news_title_edit_text)).perform(replaceText(title), closeSoftKeyboard());
+        Allure.getLifecycle().stopStep();
+    }
+
     /** Открывает диалог выбора даты публикации. */
     public void openPublishDatePicker() {
         Allure.step("Открытие выбора даты публикации");
@@ -110,5 +133,29 @@ public class CreateEditNewsPage {
         Allure.step("Проверка сообщения о пустых полях");
         checkScreenDisplayed();
         Allure.getLifecycle().stopStep();
+    }
+
+    /**
+     * Проверяет, что поле категории помечено как ошибочное (иконка предупреждения,
+     * которая показывается и при пустом поле).
+     */
+    public void checkCategoryMarkedAsInvalid() {
+        Allure.step("Проверка, что поле категории помечено как ошибочное");
+        try {
+            onView(withId(R.id.news_category_text_input_layout)).check(new ViewAssertion() {
+                @Override
+                public void check(View view, NoMatchingViewException noViewFoundException) {
+                    TextInputLayout layout = (TextInputLayout) view;
+                    if (!layout.isStartIconVisible()) {
+                        throw new AssertionError(
+                                "Поле категории не помечено как ошибочное: приложение отправило "
+                                        + "на сервер newsCategoryId=0 и получило 500 вместо "
+                                        + "сообщения о неверной категории");
+                    }
+                }
+            });
+        } finally {
+            Allure.getLifecycle().stopStep();
+        }
     }
 }
