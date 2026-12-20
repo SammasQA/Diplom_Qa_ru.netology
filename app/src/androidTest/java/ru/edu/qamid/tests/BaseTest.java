@@ -7,7 +7,9 @@ import androidx.test.platform.app.InstrumentationRegistry;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 
+import io.qameta.allure.android.rules.ScreenshotRule;
 import ru.edu.qamid.pages.MainPage;
 import ru.edu.qamid.ui.AppActivity;
 import ru.edu.qamid.utils.UiActions;
@@ -22,6 +24,9 @@ import ru.edu.qamid.utils.UiActions;
  * в app/build.gradle): каждый тест выполняется в отдельном процессе приложения.
  */
 public class BaseTest {
+
+    @Rule
+    public final ScreenshotRule screenshotRule = new ScreenshotRule();
 
     private ActivityScenario<AppActivity> scenario;
 
