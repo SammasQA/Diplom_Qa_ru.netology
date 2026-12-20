@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -19,56 +18,45 @@ import ru.edu.qamid.utils.UiActions;
 public class FilterNewsPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения экрана фильтра");
+        Allure.step("Экран фильтра открыт");
         UiActions.waitForDisplayed(R.id.filter_news_apply_button);
         onView(withId(R.id.filter_news_cancel_button)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void enterDateStart(String date) {
-        Allure.step("Ввод начальной даты");
+        Allure.step("Ввожу дату «с»: " + date);
         onView(withId(R.id.filter_news_date_start_edit_text))
                 .perform(replaceText(date), closeSoftKeyboard());
-        Allure.getLifecycle().stopStep();
     }
 
-    /**
-     * Выбирает дату начала через диалог DatePicker
-     */
     public void pickDateStartToday() {
-        Allure.step("Выбор сегодняшней даты");
+        Allure.step("Беру сегодняшнюю дату через диалог");
         onView(withId(R.id.filter_news_date_start_edit_text)).perform(click());
         onView(withText("OK")).inRoot(isDialog()).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Проверяет диалог «Wrong period». */
     public void checkWrongPeriodDialog() {
-        Allure.step("Проверка диалога о неверном периоде");
+        Allure.step("Вижу предупреждение о неверном периоде");
         onView(withText(R.string.wrong_news_date_period))
                 .inRoot(isDialog())
                 .check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void enterDateEnd(String date) {
-        Allure.step("Ввод конечной даты");
+        Allure.step("Ввожу дату «по»: " + date);
         onView(withId(R.id.filter_news_date_end_edit_text))
                 .perform(replaceText(date), closeSoftKeyboard());
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickFilter() {
-        Allure.step("Применение фильтра");
+        Allure.step("Применяю фильтр");
         UiActions.waitForDisplayed(R.id.filter_news_apply_button);
         onView(withId(R.id.filter_news_apply_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickCancel() {
-        Allure.step("Отмена фильтра");
+        Allure.step("Закрываю фильтр без применения");
         UiActions.waitForDisplayed(R.id.filter_news_cancel_button);
         onView(withId(R.id.filter_news_cancel_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 }

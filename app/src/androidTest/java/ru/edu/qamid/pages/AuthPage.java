@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
@@ -19,51 +18,41 @@ import ru.edu.qamid.utils.UiActions;
 public class AuthPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения экрана авторизации");
+        Allure.step("Экран авторизации на месте");
         UiActions.waitForDisplayed(R.id.login_edit_text);
         onView(withId(R.id.password_edit_text)).check(matches(isDisplayed()));
         onView(withId(R.id.enter_button)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
-    /**
-     * Проверяет, что экран авторизации показан в окне приложения,
-     * а не в попап-меню профиля (оно остаётся открытым после «Log out»).
-     */
+    /** Проверяет, что экран авторизации показан в окне приложения, а не в попап-меню. */
     public void checkScreenDisplayedOutsidePopup() {
-        Allure.step("Проверка экрана авторизации вне попап-меню");
+        Allure.step("Экран авторизации вне попап-меню");
         UiActions.waitForDisplayed(R.id.login_edit_text);
         onView(withId(R.id.login_edit_text))
                 .inRoot(not(isPlatformPopup()))
                 .check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void enterLogin(String login) {
-        Allure.step("Ввод логина");
+        Allure.step("Ввожу логин");
         onView(withId(R.id.login_edit_text)).perform(replaceText(login), closeSoftKeyboard());
-        Allure.getLifecycle().stopStep();
     }
 
     public void enterPassword(String password) {
-        Allure.step("Ввод пароля");
+        Allure.step("Ввожу пароль");
         onView(withId(R.id.password_edit_text)).perform(replaceText(password), closeSoftKeyboard());
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickSignIn() {
-        Allure.step("Нажатие кнопки «Войти»");
+        Allure.step("Кликаю Sign in");
         onView(withId(R.id.enter_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void login(String login, String password) {
-        Allure.step("Авторизация с указанными данными");
-        // Ждём появления экрана авторизации
+        Allure.step("Логин под " + login);
         checkScreenDisplayed();
         enterLogin(login);
         enterPassword(password);
         clickSignIn();
-        Allure.getLifecycle().stopStep();
     }
 }

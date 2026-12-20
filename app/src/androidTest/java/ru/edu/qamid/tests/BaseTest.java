@@ -14,15 +14,7 @@ import ru.edu.qamid.pages.MainPage;
 import ru.edu.qamid.ui.AppActivity;
 import ru.edu.qamid.utils.UiActions;
 
-/**
- * Базовый класс для UI-тестов.
- * <p>
- * Перед каждым тестом очищает сохранённую сессию в SharedPreferences приложения,
- * поэтому каждый тест стартует с экрана авторизации.
- * <p>
- * Тесты запускаются через Test Orchestrator (execution 'ANDROIDX_TEST_ORCHESTRATOR'
- * в app/build.gradle): каждый тест выполняется в отдельном процессе приложения.
- */
+/** Базовый класс для UI-тестов. */
 public class BaseTest {
 
     @Rule
@@ -59,7 +51,6 @@ public class BaseTest {
                 relaunchFresh();
             }
         } catch (Throwable ignored) {
-            // если активность ещё не готова или экран другой — пропускаем
         }
     }
 
@@ -74,7 +65,6 @@ public class BaseTest {
                 scenario.close();
             }
         } catch (Throwable ignored) {
-            // активность уже закрыта — игнорируем
         }
         scenario = null;
     }

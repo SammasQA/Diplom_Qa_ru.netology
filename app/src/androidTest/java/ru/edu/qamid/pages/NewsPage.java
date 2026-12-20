@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -15,53 +14,45 @@ import ru.edu.qamid.utils.UiActions;
 public class NewsPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения списка новостей");
+        Allure.step("Список новостей открылся");
         UiActions.waitForDisplayed(R.id.news_list_app_bar);
         onView(withId(R.id.news_list_container)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Ожидает появления пустого списка. */
     public void checkEmptyNewsShown() {
-        Allure.step("Проверка пустого списка новостей");
+        Allure.step("Список новостей пуст");
         UiActions.waitForDisplayed(R.id.empty_news_list_text_view);
         onView(withId(R.id.news_retry_material_button)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickRetry() {
-        Allure.step("Нажатие кнопки повтора загрузки");
+        Allure.step("Жму Retry");
         UiActions.waitForDisplayed(R.id.news_retry_material_button);
         onView(withId(R.id.news_retry_material_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void openControlPanel() {
-        Allure.step("Открытие контрольной панели");
+        Allure.step("Открываю контрольную панель");
         UiActions.waitForDisplayed(R.id.news_edit_button);
         onView(withId(R.id.news_edit_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void openFilter() {
-        Allure.step("Открытие фильтра");
+        Allure.step("Открываю фильтр");
         UiActions.waitForDisplayed(R.id.news_filter_button);
         onView(withId(R.id.news_filter_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickSort() {
-        Allure.step("Нажатие кнопки сортировки");
+        Allure.step("Жму сортировку");
         UiActions.waitForDisplayed(R.id.news_sort_button);
         onView(withId(R.id.news_sort_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void checkControlsDisplayed() {
-        Allure.step("Проверка элементов управления");
+        Allure.step("Кнопки сортировки, фильтра и панели видны");
         onView(withId(R.id.news_sort_button)).check(matches(isDisplayed()));
         onView(withId(R.id.news_filter_button)).check(matches(isDisplayed()));
         onView(withId(R.id.news_edit_button)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 }

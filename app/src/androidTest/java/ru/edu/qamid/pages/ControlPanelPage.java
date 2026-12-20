@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -28,98 +27,79 @@ import ru.edu.qamid.utils.UiActions;
 public class ControlPanelPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения контрольной панели");
+        Allure.step("Контрольная панель открыта");
         UiActions.waitForDisplayed(R.id.add_news_image_view);
         onView(withText(R.string.news_control_panel)).check(matches(isDisplayed()));
         onView(withId(R.id.news_sort_button)).check(matches(isDisplayed()));
         onView(withId(R.id.news_filter_button)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void addNews() {
-        Allure.step("Нажатие кнопки добавления новости");
+        Allure.step("Кликаю «+» — добавить новость");
         UiActions.waitForDisplayed(R.id.add_news_image_view);
         onView(withId(R.id.add_news_image_view)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
-    /**
-     * Проверяет, что в первой карточке новости есть поля данных
-     * (Publication date, Creation date, Author, Active).
-     */
+    /** Проверяет, что в первой карточке новости есть поля данных (Publication date, Creation date, Author, Active). */
     public void checkNewsItemFieldsDisplayed() {
-        Allure.step("Проверка полей карточки новости");
+        Allure.step("У карточки новости на месте все поля");
         Matcher<View> list = withId(R.id.news_list_recycler_view);
         onView(list).check(matches(hasDescendant(allOf(withText(R.string.news_item_publication), isDisplayed()))));
         onView(list).check(matches(hasDescendant(allOf(withText(R.string.news_item_creation), isDisplayed()))));
         onView(list).check(matches(hasDescendant(allOf(withText(R.string.news_item_author), isDisplayed()))));
         onView(list).check(matches(hasDescendant(allOf(withText(R.string.news_item_active), isDisplayed()))));
-        Allure.getLifecycle().stopStep();
     }
 
     /** Проверяет, что в списке панели есть новость с указанным заголовком. */
     public void checkNewsWithTitleDisplayed(String title) {
-        Allure.step("Проверка новости «" + title + "» в списке панели");
+        Allure.step("Ищу в списке новость «" + title + "»");
         UiActions.waitForDisplayed(R.id.news_list_recycler_view);
         onView(withId(R.id.news_list_recycler_view))
                 .perform(RecyclerViewActions.scrollTo(hasDescendant(withText(title))));
         onView(withId(R.id.news_list_recycler_view))
                 .check(matches(hasDescendant(allOf(withText(title), isDisplayed()))));
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickSort() {
-        Allure.step("Нажатие кнопки сортировки");
+        Allure.step("Жму сортировку");
         UiActions.waitForDisplayed(R.id.news_sort_button);
         onView(withId(R.id.news_sort_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Открывает форму редактирования первой новости в списке. */
     public void openEditFirstNews() {
-        Allure.step("Открытие формы редактирования первой новости");
+        Allure.step("Открываю редактирование первой новости");
         UiActions.waitForDisplayed(R.id.news_list_recycler_view);
         onView(withId(R.id.news_list_recycler_view))
                 .perform(RecyclerViewActions
                         .actionOnItemAtPosition(0, clickChildView(R.id.news_item_edit_image_view)));
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Запускает удаление первой новости в списке. */
     public void clickDeleteFirstNews() {
-        Allure.step("Нажатие кнопки удаления первой новости");
+        Allure.step("Жму удаление первой новости");
         UiActions.waitForDisplayed(R.id.news_list_recycler_view);
         onView(withId(R.id.news_list_recycler_view))
                 .perform(RecyclerViewActions
                         .actionOnItemAtPosition(0, clickChildView(R.id.news_item_delete_image_view)));
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Подтверждает удаление новости в диалоге. */
     public void confirmDelete() {
-        Allure.step("Подтверждение удаления в диалоге");
+        Allure.step("Подтверждаю удаление (OK)");
         onView(withText("OK"))
                 .inRoot(isDialog())
                 .perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Отменяет удаление новости в диалоге. */
     public void cancelDelete() {
-        Allure.step("Отмена удаления в диалоге");
+        Allure.step("Отменяю удаление (Cancel)");
         onView(withText("Cancel"))
                 .inRoot(isDialog())
                 .perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
-    /**
-     * Закрывает диалог удаления системной кнопкой «назад».
-     */
+    /** Закрывает диалог удаления системной кнопкой «назад» (через UiDevice — у диалога свой фокус). */
     public void closeDeleteDialogWithBackButton() {
-        Allure.step("Закрытие диалога кнопкой «назад»");
+        Allure.step("Закрываю диалог системным «назад»");
         UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).pressBack();
-        Allure.getLifecycle().stopStep();
     }
 
     private androidx.test.espresso.ViewAction clickChildView(final int childId) {

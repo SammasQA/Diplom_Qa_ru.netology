@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -27,17 +26,15 @@ import ru.edu.qamid.utils.UiActions;
 public class MainPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения главного экрана");
+        Allure.step("Главный экран открыт");
         UiActions.waitForDisplayed(R.id.main_menu_image_button);
         onView(withId(R.id.our_mission_image_button)).check(matches(isDisplayed()));
         onView(withId(R.id.authorization_image_button)).check(matches(isDisplayed()));
         onView(withId(R.id.all_news_text_view)).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
-    /** Возвращает true, если главный экран уже открыт */
     public boolean isOpened() {
-        Allure.step("Проверка, открыт ли главный экран");
+        Allure.step("Проверяю, главный ли экран открыт");
         boolean opened;
         try {
             onView(withId(R.id.main_menu_image_button)).check(matches(isDisplayed()));
@@ -45,81 +42,70 @@ public class MainPage {
         } catch (Throwable ignored) {
             opened = false;
         }
-        Allure.getLifecycle().stopStep();
         return opened;
     }
 
     public void openMainMenu() {
-        Allure.step("Открытие главного меню");
+        Allure.step("Открываю бургер-меню");
         UiActions.waitForDisplayed(R.id.main_menu_image_button);
         onView(withId(R.id.main_menu_image_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void checkMenuMainDisabled() {
-        Allure.step("Проверка отключённого пункта Main");
+        Allure.step("Пункт Main в меню неактивен");
         onView(withText(R.string.main))
                 .inRoot(isPlatformPopup())
                 .check(matches(new DisabledMenuTitleMatcher(R.string.main)));
-        Allure.getLifecycle().stopStep();
     }
 
     public void openAuthorizationMenu() {
-        Allure.step("Открытие меню профиля");
+        Allure.step("Открываю меню профиля");
         UiActions.waitForDisplayed(R.id.authorization_image_button);
         onView(withId(R.id.authorization_image_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void clickLogout() {
-        Allure.step("Выход из профиля");
+        Allure.step("Выхожу из профиля");
         openAuthorizationMenu();
-        // Ожидаем появления попап-меню перед кликом по пункту «Log out»
         onView(withText(R.string.log_out))
                 .inRoot(isPlatformPopup())
                 .perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void openAllNews() {
-        Allure.step("Переход в раздел новостей");
+        Allure.step("Перехожу в ALL NEWS");
         UiActions.waitForDisplayed(R.id.all_news_text_view);
         onView(withId(R.id.all_news_text_view)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void openOurMission() {
-        Allure.step("Переход в раздел «Наша миссия»");
+        Allure.step("Перехожу в Our Mission");
         UiActions.waitForDisplayed(R.id.our_mission_image_button);
         onView(withId(R.id.our_mission_image_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void expandNewsBlock() {
-        Allure.step("Раскрытие блока новостей");
+        Allure.step("Жму Expand news");
         UiActions.waitForDisplayed(R.id.expand_material_button);
         onView(withId(R.id.expand_material_button)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void checkNewsBlockExpanded() {
-        Allure.step("Проверка раскрытого блока новостей");
+        Allure.step("Блок новостей раскрыт");
         UiActions.waitForDisplayed(R.id.main_menu_image_button);
         onView(withId(R.id.all_news_text_view))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
         onView(withId(R.id.all_news_cards_block_constraint_layout))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
-        Allure.getLifecycle().stopStep();
     }
 
     public void checkNewsBlockCollapsed() {
-        Allure.step("Проверка свёрнутого блока новостей");
+        Allure.step("Блок новостей свёрнут");
         UiActions.waitForDisplayed(R.id.main_menu_image_button);
         onView(withId(R.id.all_news_text_view))
                 .check(matches(withEffectiveVisibility(Visibility.GONE)));
         onView(withId(R.id.all_news_cards_block_constraint_layout))
                 .check(matches(withEffectiveVisibility(Visibility.GONE)));
-        Allure.getLifecycle().stopStep();
     }
 
     private static class DisabledMenuTitleMatcher extends TypeSafeMatcher<View> {

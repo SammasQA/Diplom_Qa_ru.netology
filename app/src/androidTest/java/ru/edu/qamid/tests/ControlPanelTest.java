@@ -117,7 +117,6 @@ public class ControlPanelTest extends BaseTest {
         waitForScreen();
         controlPanelPage.closeDeleteDialogWithBackButton();
         waitForScreen();
-        // Диалог закрыт без удаления — контрольная панель остаётся видимой.
         controlPanelPage.checkScreenDisplayed();
     }
 }

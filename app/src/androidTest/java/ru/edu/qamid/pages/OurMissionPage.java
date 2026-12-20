@@ -1,6 +1,5 @@
 package ru.edu.qamid.pages;
 import io.qameta.allure.kotlin.Allure;
-import io.qameta.allure.kotlin.Step;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -16,22 +15,19 @@ import ru.edu.qamid.utils.UiActions;
 public class OurMissionPage {
 
     public void checkScreenDisplayed() {
-        Allure.step("Проверка отображения экрана «Наша миссия»");
+        Allure.step("Экран «Наша миссия» открылся");
         UiActions.waitForDisplayed(R.id.our_mission_item_list_recycler_view);
         onView(withText("Love is all")).check(matches(isDisplayed()));
-        Allure.getLifecycle().stopStep();
     }
 
     public void openFirstCard() {
-        Allure.step("Раскрытие первой карточки цитаты");
+        Allure.step("Жму по первой карточке");
         UiActions.waitForDisplayed(R.id.our_mission_item_list_recycler_view);
         onView(withId(R.id.our_mission_item_list_recycler_view)).perform(click());
-        Allure.getLifecycle().stopStep();
     }
 
     public void checkMissionCardDisplayed() {
-        Allure.step("Проверка отображения карточки цитаты");
+        Allure.step("Карточка цитаты на месте");
         UiActions.waitForDisplayedText("Love is all");
-        Allure.getLifecycle().stopStep();
     }
 }
