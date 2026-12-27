@@ -1,15 +1,15 @@
 package ru.edu.qamid.tests;
 
-import android.content.Context;
-
 import androidx.test.core.app.ActivityScenario;
-import androidx.test.platform.app.InstrumentationRegistry;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 
 import io.qameta.allure.android.rules.ScreenshotRule;
+import ru.edu.qamid.R;
+import ru.edu.qamid.data.TestData;
+import ru.edu.qamid.pages.AuthPage;
 import ru.edu.qamid.pages.MainPage;
 import ru.edu.qamid.ui.AppActivity;
 import ru.edu.qamid.utils.UiActions;
@@ -20,14 +20,16 @@ public class BaseTest {
     @Rule
     public final ScreenshotRule screenshotRule = new ScreenshotRule();
 
+    private final AuthPage authPage = new AuthPage();
+    private final MainPage mainPage = new MainPage();
+
     private ActivityScenario<AppActivity> scenario;
 
     @Before
     public void setUp() {
         closeScenario();
-        clearAuthSession();
         launchActivity();
-        logoutIfNeeded();
+        prepareState();
     }
 
     @After
@@ -35,23 +37,35 @@ public class BaseTest {
         closeScenario();
     }
 
-    private void clearAuthSession() {
-        Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        target.getSharedPreferences("auth", Context.MODE_PRIVATE)
-                .edit()
-                .clear()
-                .commit();
+    protected void prepareState() {
+        ensureLoggedIn();
     }
 
-    private void logoutIfNeeded() {
-        try {
-            if (new MainPage().isOpened()) {
-                new MainPage().clickLogout();
-                waitForScreen();
-                relaunchFresh();
-            }
-        } catch (Throwable ignored) {
+    protected void ensureLoggedIn() {
+        if (isMainScreenOpened()) {
+            return;
         }
+        authPage.login(TestData.getValidLogin(), TestData.getValidPassword());
+        waitForScreen();
+        UiActions.waitForDisplayed(R.id.main_swipe_refresh, TestData.STARTUP_TIMEOUT);
+    }
+
+    protected void ensureLoggedOut() {
+        if (!isMainScreenOpened()) {
+            return;
+        }
+        mainPage.clickLogout();
+        waitForScreen();
+        relaunchFresh();
+        UiActions.waitForDisplayed(R.id.login_edit_text, TestData.STARTUP_TIMEOUT);
+    }
+
+    private boolean isMainScreenOpened() {
+        int openedScreen = UiActions.waitForAnyDisplayed(
+                TestData.STARTUP_TIMEOUT,
+                R.id.main_swipe_refresh,
+                R.id.login_edit_text);
+        return openedScreen == R.id.main_swipe_refresh;
     }
 
     private void launchActivity() {

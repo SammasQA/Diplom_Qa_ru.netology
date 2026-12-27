@@ -37,7 +37,7 @@ public class MainPage {
         Allure.step("Проверяю, главный ли экран открыт");
         boolean opened;
         try {
-            onView(withId(R.id.main_menu_image_button)).check(matches(isDisplayed()));
+            onView(withId(R.id.main_swipe_refresh)).check(matches(isDisplayed()));
             opened = true;
         } catch (Throwable ignored) {
             opened = false;

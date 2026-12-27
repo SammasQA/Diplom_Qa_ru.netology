@@ -7,8 +7,6 @@ import io.qameta.allure.kotlin.Feature;
 import io.qameta.allure.kotlin.Story;
 import org.junit.Test;
 
-import ru.edu.qamid.data.TestData;
-import ru.edu.qamid.pages.AuthPage;
 import ru.edu.qamid.pages.MainPage;
 import ru.edu.qamid.pages.OurMissionPage;
 
@@ -18,14 +16,11 @@ import ru.edu.qamid.pages.OurMissionPage;
 @Story("Тематические цитаты")
 public class OurMissionTest extends BaseTest {
 
-    private final AuthPage authPage = new AuthPage();
     private final MainPage mainPage = new MainPage();
     private final OurMissionPage ourMissionPage = new OurMissionPage();
 
     private void openOurMission() {
         waitForLoad();
-        authPage.login(TestData.getValidLogin(), TestData.getValidPassword());
-        waitForScreen();
         mainPage.openOurMission();
         waitForScreen();
     }

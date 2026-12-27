@@ -24,6 +24,18 @@ public class AuthPage {
         onView(withId(R.id.enter_button)).check(matches(isDisplayed()));
     }
 
+    public boolean isOpened() {
+        Allure.step("Проверяю, экран авторизации ли открыт");
+        boolean opened;
+        try {
+            onView(withId(R.id.login_edit_text)).check(matches(isDisplayed()));
+            opened = true;
+        } catch (Throwable ignored) {
+            opened = false;
+        }
+        return opened;
+    }
+
     /** Проверяет, что экран авторизации показан в окне приложения, а не в попап-меню. */
     public void checkScreenDisplayedOutsidePopup() {
         Allure.step("Экран авторизации вне попап-меню");

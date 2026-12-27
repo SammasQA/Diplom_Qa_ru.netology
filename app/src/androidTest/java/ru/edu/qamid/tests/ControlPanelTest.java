@@ -7,8 +7,6 @@ import io.qameta.allure.kotlin.Feature;
 import io.qameta.allure.kotlin.Story;
 import org.junit.Test;
 
-import ru.edu.qamid.data.TestData;
-import ru.edu.qamid.pages.AuthPage;
 import ru.edu.qamid.pages.ControlPanelPage;
 import ru.edu.qamid.pages.CreateEditNewsPage;
 import ru.edu.qamid.pages.MainPage;
@@ -20,7 +18,6 @@ import ru.edu.qamid.pages.NewsPage;
 @Story("Управление новостями администратором")
 public class ControlPanelTest extends BaseTest {
 
-    private final AuthPage authPage = new AuthPage();
     private final MainPage mainPage = new MainPage();
     private final NewsPage newsPage = new NewsPage();
     private final ControlPanelPage controlPanelPage = new ControlPanelPage();
@@ -28,8 +25,6 @@ public class ControlPanelTest extends BaseTest {
 
     private void openControlPanel() {
         waitForLoad();
-        authPage.login(TestData.getValidLogin(), TestData.getValidPassword());
-        waitForScreen();
         mainPage.openAllNews();
         waitForScreen();
         newsPage.openControlPanel();

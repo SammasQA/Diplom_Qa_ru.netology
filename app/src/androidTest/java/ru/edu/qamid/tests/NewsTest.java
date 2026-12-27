@@ -8,8 +8,6 @@ import io.qameta.allure.kotlin.Story;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import ru.edu.qamid.data.TestData;
-import ru.edu.qamid.pages.AuthPage;
 import ru.edu.qamid.pages.FilterNewsPage;
 import ru.edu.qamid.pages.MainPage;
 import ru.edu.qamid.pages.NewsPage;
@@ -20,15 +18,12 @@ import ru.edu.qamid.pages.NewsPage;
 @Story("Список новостей, фильтр, доступ к панели")
 public class NewsTest extends BaseTest {
 
-    private final AuthPage authPage = new AuthPage();
     private final MainPage mainPage = new MainPage();
     private final NewsPage newsPage = new NewsPage();
     private final FilterNewsPage filterNewsPage = new FilterNewsPage();
 
     private void openNews() {
         waitForLoad();
-        authPage.login(TestData.getValidLogin(), TestData.getValidPassword());
-        waitForScreen();
         mainPage.openAllNews();
         waitForScreen();
     }

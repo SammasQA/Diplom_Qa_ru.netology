@@ -20,6 +20,11 @@ public class AuthTest extends BaseTest {
     private final AuthPage authPage = new AuthPage();
     private final MainPage mainPage = new MainPage();
 
+    @Override
+    protected void prepareState() {
+        ensureLoggedOut();
+    }
+
     @Test
     @DisplayName("TC-01. Вход с корректными данными login2/password2")
     @Description("TC-01. Вход с корректными данными login2/password2")

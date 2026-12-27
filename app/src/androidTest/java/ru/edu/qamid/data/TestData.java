@@ -36,4 +36,6 @@ public final class TestData {
     public static final long TIMEOUT = 20000L;
 
     public static final long LOAD_TIMEOUT = 15000L;
+
+    public static final long STARTUP_TIMEOUT = 60000L;
 }
